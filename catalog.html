@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог | ROYAL TIME</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080808;color:white;font-family:Arial}
+header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
+.logo{font:30px Georgia;color:#d5ad62;letter-spacing:3px}
+nav a{color:white;text-decoration:none;margin:12px;font-size:13px}
+nav a:hover{color:#d5ad62}
+h1{text-align:center;font:50px Georgia;color:#d5ad62;margin:60px 0 15px}
+.subtitle{text-align:center;color:#888;margin-bottom:50px}
+.products{padding:0 8% 80px;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.product{background:#131313;padding:15px;text-align:center;border:1px solid #292219;transition:.3s}
+.product:hover{border-color:#d5ad62;transform:translateY(-5px)}
+.product img{width:100%;height:280px;object-fit:cover}
+.product h2{font:27px Georgia;margin:20px 0 10px}
+.product p{color:#999;font-size:12px}
+.price{color:#d5ad62;font-size:22px;margin:20px}
+button{background:#d5ad62;border:none;padding:14px 20px;cursor:pointer;font-weight:bold}
+button:hover{background:white}
+footer{text-align:center;padding:25px;color:#777}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.products{grid-template-columns:1fr}header{flex-direction:column;gap:15px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ROYAL TIME</div>
+<nav>
+<a href="index.html">ГОЛОВНА</a>
+<a href="catalog.html">КАТАЛОГ</a>
+<a href="cart.html">КОШИК</a>
+</nav>
+</header>
+
+<h1>Наша колекція</h1>
+<p class="subtitle">ЕКСКЛЮЗИВНІ ГОДИННИКИ ДЛЯ СПРАВЖНІХ ПОЦІНОВУВАЧІВ</p>
+
+<div class="products" id="products"></div>
+
+<footer>© 2026 ROYAL TIME</footer>
+
+<script>
+const watches=[
+{name:"Royal Gold",price:185000,image:"https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=700",description:"Золотий корпус · Автомат"},
+{name:"Black Diamond",price:245000,image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=700",description:"Чорний корпус · Сапфірове скло"},
+{name:"Classic Silver",price:320000,image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700",description:"Срібний корпус · Преміум"},
+{name:"Golden Elite",price:410000,image:"https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=700",description:"Золотий дизайн · Елегантність"},
+{name:"Royal Black",price:275000,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",description:"Чорний циферблат · Класика"},
+{name:"Silver Master",price:350000,image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=700",description:"Сталевий корпус · Luxury"}
+];
+
+const container=document.getElementById("products");
+
+watches.forEach((watch,index)=>{
+container.innerHTML+=`
+<div class="product">
+<img src="${watch.image}" alt="${watch.name}">
+<h2>${watch.name}</h2>
+<p>${watch.description}</p>
+<div class="price">₴${watch.price.toLocaleString("uk-UA")}</div>
+<button onclick="addToCart(${index})">ДОДАТИ В КОШИК</button>
+</div>`;
+});
+
+function addToCart(index){
+let cart=JSON.parse(localStorage.getItem("royalCart"))||[];
+let item=cart.find(x=>x.name===watches[index].name);
+if(item)item.quantity++;
+else cart.push({...watches[index],quantity:1});
+localStorage.setItem("royalCart",JSON.stringify(cart));
+alert("Годинник додано до кошика!");
+}
+</script>
+</body>
+</html>
+
+
