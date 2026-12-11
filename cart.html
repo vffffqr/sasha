@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кошик | ROYAL TIME</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080808;color:white;font-family:Arial}
+header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
+.logo{font:30px Georgia;color:#d5ad62;letter-spacing:3px}
+nav a{color:white;text-decoration:none;margin:12px;font-size:13px}
+nav a:hover{color:#d5ad62}
+h1{text-align:center;font:48px Georgia;color:#d5ad62;margin:60px 0}
+.cart{max-width:900px;margin:auto;padding:20px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px;background:#151515;border-bottom:1px solid #333;flex-wrap:wrap}
+.item img{width:100px;height:100px;object-fit:cover}
+.item h3{font:24px Georgia}
+.item p{color:#d5ad62;margin-top:10px}
+.controls{display:flex;gap:10px;align-items:center}
+.controls button,.remove{padding:10px 15px;border:0;background:#d5ad62;cursor:pointer}
+.remove{background:#7d2525;color:white}
+.total{text-align:right;color:#d5ad62;font-size:25px;margin:35px 0}
+.checkout{display:block;margin-left:auto;background:#d5ad62;color:black;border:0;padding:18px 30px;font-weight:bold;cursor:pointer}
+.empty{text-align:center;color:#aaa;padding:40px}
+footer{text-align:center;padding:30px;color:#777;margin-top:70px}
+@media(max-width:600px){header{flex-direction:column;gap:15px}.item{justify-content:center;text-align:center}.total{text-align:center}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ROYAL TIME</div>
+<nav>
+<a href="index.html">ГОЛОВНА</a>
+<a href="catalog.html">КАТАЛОГ</a>
+<a href="cart.html">КОШИК</a>
+</nav>
+</header>
+
+<h1>Ваш кошик</h1>
+
+<div class="cart">
+<div id="cart-items"></div>
+<div class="total" id="total">Разом: ₴0</div>
+<button class="checkout" onclick="checkout()">ОФОРМИТИ ЗАМОВЛЕННЯ</button>
+</div>
+
+<footer>© 2026 ROYAL TIME</footer>
+
+<script>
+let cart=JSON.parse(localStorage.getItem("royalCart"))||[];
+
+function renderCart(){
+const container=document.getElementById("cart-items");
+container.innerHTML="";
+let total=0;
+
+if(cart.length===0){
+container.innerHTML='<div class="empty">Ваш кошик поки порожній.<br><br><a href="catalog.html" style="color:#d5ad62">Перейти до каталогу</a></div>';
+document.getElementById("total").textContent="Разом: ₴0";
+return;
+}
+
+cart.forEach((item,index)=>{
+total+=item.price*item.quantity;
+container.innerHTML+=`
+<div class="item">
+<img src="${item.image}" alt="${item.name}">
+<div>
+<h3>${item.name}</h3>
+<p>₴${item.price.toLocaleString("uk-UA")}</p>
+</div>
+<div class="controls">
+<button onclick="changeQuantity(${index},-1)">−</button>
+<span>${item.quantity}</span>
+<button onclick="changeQuantity(${index},1)">+</button>
+<button class="remove" onclick="removeItem(${index})">Видалити</button>
+</div>
+</div>`;
+});
+
+document.getElementById("total").textContent="Разом: ₴"+total.toLocaleString("uk-UA");
+}
+
+function save(){
+localStorage.setItem("royalCart",JSON.stringify(cart));
+renderCart();
+}
+
+function changeQuantity(index,value){
+cart[index].quantity+=value;
+if(cart[index].quantity<=0)cart.splice(index,1);
+save();
+}
+
+function removeItem(index){
+cart.splice(index,1);
+save();
+}
+
+function checkout(){
+if(cart.length===0){
+alert("Ваш кошик порожній!");
+return;
+}
+
+let message="Вітаю! Хочу замовити:%0A";
+cart.forEach(item=>{
+message+=item.name+" x "+item.quantity+"%0A";
+});
+message+="Сума: ₴"+cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+
+let phone="380XXXXXXXXX";
+window.open("https://wa.me/"+phone+"?text="+message,"_blank");
+}
+
+renderCart();
+</script>
+</body>
+</html>
